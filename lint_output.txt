@@ -1,0 +1,301 @@
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+/Users/charanchandra/Downloads/E commerce/frontend/postcss.config.js
+  1:1  error  'module' is not defined  no-undef
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/App.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/context/AuthContext.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        no-unused-vars
+   4:14  error  Fast refresh only works when a file only exports components. Move your React context(s) to a separate file                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-refresh/only-export-components
+  20:13  error  Error: Cannot access variable before it is declared
+
+`logout` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  18 |             setUser(res.data);
+  19 |           } else {
+> 20 |             logout();
+     |             ^^^^^^ `logout` accessed before it is declared
+  21 |           }
+  22 |         } catch (error) {
+  23 |           console.error('Failed to load user profile', error);
+
+  65 |   };
+  66 |
+> 67 |   const logout = () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^
+> 68 |     localStorage.removeItem('token');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 69 |     setToken(null);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 70 |     setUser(null);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 71 |   };
+     | ^^^^^ `logout` is declared here
+  72 |
+  73 |   return (
+  74 |     <AuthContext.Provider  react-hooks/immutability
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/context/CartContext.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+   5:14  error  Fast refresh only works when a file only exports components. Move your React context(s) to a separate file                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-refresh/only-export-components
+  16:7   error  Error: Cannot access variable before it is declared
+
+`fetchCart` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  14 |   useEffect(() => {
+  15 |     if (token && user) {
+> 16 |       fetchCart();
+     |       ^^^^^^^^^ `fetchCart` accessed before it is declared
+  17 |       fetchWishlist();
+  18 |     } else {
+  19 |       // Load cart from local storage if logged out
+
+  25 |   }, [token, user]);
+  26 |
+> 27 |   const fetchCart = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 28 |     try {
+     | ^^^^^^^^^
+> 29 |       const res = await API.get('/cart');
+     | ^^^^^^^^^
+> 30 |       if (res.data.success) {
+     | ^^^^^^^^^
+> 31 |         setCartItems(res.data.cart.items);
+     | ^^^^^^^^^
+> 32 |       }
+     | ^^^^^^^^^
+> 33 |     } catch (error) {
+     | ^^^^^^^^^
+> 34 |       console.error('Error fetching cart:', error);
+     | ^^^^^^^^^
+> 35 |     }
+     | ^^^^^^^^^
+> 36 |   };
+     | ^^^^^ `fetchCart` is declared here
+  37 |
+  38 |   const fetchWishlist = async () => {
+  39 |     try {                                                                                                react-hooks/immutability
+  17:7   error  Error: Cannot access variable before it is declared
+
+`fetchWishlist` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  15 |     if (token && user) {
+  16 |       fetchCart();
+> 17 |       fetchWishlist();
+     |       ^^^^^^^^^^^^^ `fetchWishlist` accessed before it is declared
+  18 |     } else {
+  19 |       // Load cart from local storage if logged out
+  20 |       const localCart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  36 |   };
+  37 |
+> 38 |   const fetchWishlist = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |     try {
+     | ^^^^^^^^^
+> 40 |       const res = await API.get('/auth/wishlist');
+     | ^^^^^^^^^
+> 41 |       if (res.data.success) {
+     | ^^^^^^^^^
+> 42 |         setWishlist(res.data.wishlist);
+     | ^^^^^^^^^
+> 43 |       }
+     | ^^^^^^^^^
+> 44 |     } catch (error) {
+     | ^^^^^^^^^
+> 45 |       console.error('Error fetching wishlist:', error);
+     | ^^^^^^^^^
+> 46 |     }
+     | ^^^^^^^^^
+> 47 |   };
+     | ^^^^^ `fetchWishlist` is declared here
+  48 |
+  49 |   const addToCart = async (product, quantity = 1) => {
+  50 |     if (token) {  react-hooks/immutability
+  21:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  19 |       // Load cart from local storage if logged out
+  20 |       const localCart = JSON.parse(localStorage.getItem('cart')) || [];
+> 21 |       setCartItems(localCart);
+     |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  22 |       setWishlist([]);
+  23 |       setCouponApplied(null);
+  24 |     }                                                                                                                                                                  react-hooks/set-state-in-effect
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/layouts/Layout.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/AdminDashboard.jsx
+    1:8   error  'React' is defined but never used                   no-unused-vars
+    5:52  error  'ArrowRight' is defined but never used              no-unused-vars
+  158:23  error  'heightPercent' is assigned a value but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/AdminOrders.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+   5:10  error  'Truck' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+   5:17  error  'Calendar' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+   5:27  error  'ShoppingBag' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+   5:40  error  'Eye' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+  36:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  34 |
+  35 |   useEffect(() => {
+> 36 |     fetchOrders();
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  37 |   }, []);
+  38 |
+  39 |   const handleStatusChange = async (id, newStatus) => {  react-hooks/set-state-in-effect
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/AdminProducts.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+   5:33  error  'RefreshCw' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+  47:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  45 |
+  46 |   useEffect(() => {
+> 47 |     fetchProducts();
+     |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  48 |   }, []);
+  49 |
+  50 |   const handleOpenCreateModal = () => {  react-hooks/set-state-in-effect
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/AdminUsers.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+   5:10  error  'Users' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  36:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  34 |
+  35 |   useEffect(() => {
+> 36 |     fetchUsers();
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  37 |   }, []);
+  38 |
+  39 |   const handleRoleToggle = async (targetUser) => {  react-hooks/set-state-in-effect
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Cart.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Checkout.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Home.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Login.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/OrderHistory.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+  19:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  17 |   useEffect(() => {
+  18 |     if (location.search.includes('success=true')) {
+> 19 |       setSuccessBanner(true);
+     |       ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  20 |       // Remove success query param without reloading
+  21 |       window.history.replaceState({}, document.title, location.pathname);
+  22 |     }  react-hooks/set-state-in-effect
+  39:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  37 |
+  38 |   useEffect(() => {
+> 39 |     fetchOrders();
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  40 |
+  41 |     // Establish socket connection for live updates
+  42 |     const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';                                                                        react-hooks/set-state-in-effect
+  74:16  error  'X' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/ProductDetail.jsx
+    1:8   error    'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+   40:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  38 |
+  39 |   useEffect(() => {
+> 40 |     fetchProductDetails();
+     |     ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  41 |   }, [id]);
+  42 |
+  43 |   const handleQtyChange = (val) => {  react-hooks/set-state-in-effect
+   41:6   warning  React Hook useEffect has a missing dependency: 'fetchProductDetails'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/exhaustive-deps
+  302:16  error    'Link' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/ProductListing.jsx
+  1:8   error  'React' is defined but never used        no-unused-vars
+  2:10  error  'useLocation' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Profile.jsx
+   1:8   error  'React' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+   6:10  error  'User' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+  28:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  26 |
+  27 |   useEffect(() => {
+> 28 |     fetchPopulatedWishlist();
+     |     ^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  29 |   }, [wishlist]);
+  30 |
+  31 |   const handleAddToCart = (product) => {  react-hooks/set-state-in-effect
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/pages/Register.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/charanchandra/Downloads/E commerce/frontend/src/tests/Home.test.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+  6:8  error  'API' is defined but never used    no-unused-vars
+
+✖ 46 problems (45 errors, 1 warning)
+
